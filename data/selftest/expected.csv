@@ -1,0 +1,6 @@
+file,expected_deg,tolerance_deg
+imagej_1.jpg,160.379,8
+imagej_12.jpg,161.584,8
+imagej_19_reflection.jpg,160.788,10
+pfotes_112.JPG,112.069,6
+pfotes_132.JPG,132.439,6

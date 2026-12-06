@@ -1,0 +1,5 @@
+build/
+dart-sdk/
+.dart_tool/
+contact_angle_out/
+__pycache__/

@@ -1,0 +1,18 @@
+name: contact_angle_engine
+description: Sessile-drop water contact angle analyzer - command-line engine for Raspberry Pi (no Flutter).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+# Versions below are the ones the engine was validated with (same as the
+# Flutter app's lock file). Do not loosen them without re-running the tests.
+dependencies:
+  image: 4.5.4
+  archive: 4.0.7
+  xml: 6.6.1
+  petitparser: 7.0.1
+
+dev_dependencies:
+  test: ^1.25.0

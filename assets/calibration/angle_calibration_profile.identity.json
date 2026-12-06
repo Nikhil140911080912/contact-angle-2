@@ -1,0 +1,10 @@
+{
+  "model": "piecewise_linear_v1",
+  "slope": 1.0,
+  "intercept": 0.0,
+  "max_correction_deg": 0.0,
+  "residual_std_deg": 0.0,
+  "source": "identity_no_calibration",
+  "knots": [0.0, 180.0],
+  "values": [0.0, 180.0]
+}

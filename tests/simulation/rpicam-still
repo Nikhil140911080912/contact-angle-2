@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+# Simulated OV5647 (for tests only): brightness proportional to shutter, clipping + bloom, noise, optional defocus (SIM_BLUR). Env: SIM_SCENE, SIM_REF_US.
+import sys, os
+import numpy as np
+from PIL import Image, ImageFilter
+a = sys.argv
+us = int(a[a.index('--shutter') + 1]) if '--shutter' in a else 4000
+gain = float(a[a.index('--gain') + 1]) if '--gain' in a else 1.0
+out = a[a.index('-o') + 1]; w = int(a[a.index('--width') + 1]); h = int(a[a.index('--height') + 1])
+scene = Image.open(os.environ.get('SIM_SCENE', os.environ.get('SIM_SCENE_DEFAULT','scene.jpg'))).convert('L').resize((w, h), Image.LANCZOS)
+blur = float(os.environ.get('SIM_BLUR', '0'))
+if blur: scene = scene.filter(ImageFilter.GaussianBlur(blur * w / 1600))
+k = us * gain / float(os.environ.get('SIM_REF_US', '4000'))
+x = np.asarray(scene, float) / 255 * k
+over = np.clip(x - 1, 0, None)
+g = np.asarray(Image.fromarray((np.clip(over, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(25 * w / 1600)), float) / 255
+y = np.clip(x + 0.6 * g * k, 0, 1) * 255
+y = y + np.random.default_rng(us).normal(0, 2.5, y.shape)
+img = Image.fromarray(np.clip(y, 0, 255).astype('uint8')).convert('RGB')
+img.save(out, 'JPEG', quality=92)

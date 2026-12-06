@@ -1,0 +1,32 @@
+{
+  "model": "piecewise_linear_v1",
+  "slope": 1.0,
+  "intercept": 0.0,
+  "max_correction_deg": 11.5,
+  "residual_std_deg": 3.9,
+  "source": "lbadsa_imagej_highangle_v1",
+  "knots": [
+    0.0,
+    144.0,
+    147.0,
+    165.0,
+    180.0
+  ],
+  "values": [
+    0.0,
+    144.0,
+    155.3,
+    173.3,
+    180.0
+  ],
+  "created_at": "2026-11-19",
+  "n_samples": 19,
+  "source_images": "18Aug set: 19 back-lit superhydrophobic drops, ImageJ LB-ADSA 'Contact angle (Canvas)'",
+  "mae_before_deg": 8.22,
+  "mae_after_deg": 3.2,
+  "rmse_before_deg": 8.96,
+  "rmse_after_deg": 3.57,
+  "rmse_loocv_deg": 3.97,
+  "notes": "Trained end-to-end (per-method correction, then ensemble) on 19 ImageJ LB-ADSA references. Identity below 144 deg: PFOTES (111-135 deg) is unaffected. Ramp 144->147 then a +8.3 deg offset up to 165 deg (fitted to raw 148.9-156.4 vs ImageJ 156.3-165.9). Derived from ONE rig/surface; retrain with tool/train_calibration.py as more ImageJ pairs arrive. Raw app and ImageJ readings are uncorrelated across these 19 near-identical drops (r=-0.06), so the ~3.6 deg residual is dominated by each tool's own ~2.4 deg repeatability.",
+  "bias_after_deg": 0.04
+}
